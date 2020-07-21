@@ -1,8 +1,48 @@
-# Continuous Integration and Continuous Delivery Workflow templates
+# Docker Continuous Integration and Continuous Delivery Workflow templates
 
-Coming soon: diagram from issue opening to publication of a new image on Docker Hub.
+These templates were made to be used in projects managed with Gitflow.
 
-## CI workflow template
+![](img/diagram.svg)
+
+_Blue blocks are automated tasks._
+
+At the top of this diagram, we see all the steps from the creation of an
+issue to the merge of a pull request.
+When someone finds a bug or thinks of a new feature, he opens an issue.
+The contributors of the projects then discuss on the newly created issue.
+If the bug is really a bug or if the feature is interesting, a branch
+to fix the bug or implement the feature is created.
+A pull request of this branch is created.
+Commits are pushed to GitHub and contributors get to see the modifications.
+As soon as the code is pushed to GitHub, the CI workflow is triggered.
+It automatically builds, lints and tests the image.
+At the same time, contributors can review the code and see the results
+of the CI (directly on the PR page).
+After some iterations of the commit/review loop, contributors agree
+on the completeness of the PR and, if the CI workflow pass, they can
+merge the branch into "develop".
+
+Using the CI workflow enables the docker image to be tested each time
+some code is published on GitHub to detect problems as early as possible.
+Moreover, the Dockerfile and the workflows themselves are linted with
+hadolint and yamllint to improve their quality.
+
+At the bottom, of the diagram, we see the steps to release a new version
+of the image.
+The team decide to release a new version because enough new features or
+bug fixes were added.
+A release date and a version number are chosen according to semantic
+versioning.
+Gitflow is followed and and a release branch is created.
+Bugs may be found and fixed before the release.
+The day of the release, the release branch is merged into master
+and master is tagged with the version number.
+It triggers the CD workflow which build and push the docker image
+to Docker Hub.
+A changelog is generated with [this tool](https://github.com/github-changelog-generator/github-changelog-generator)
+and used as the body of the GitHub Release that is then created.
+
+## Docker CI workflow template
 
 Name: Docker image Continuous Integration Workflow
 
@@ -14,21 +54,23 @@ the yamllint linter is run on the whole project.
 
 ### How to use and tailor the template to your project
 
-1. On GitHub click on the "Actions" tab of the home page of your project and click "Set up this workflow" or
-copy this workflow template in ".github/workflows/" in your project
+1. On GitHub click on the "Actions" tab of the home page of your project
+and click "Set up this workflow" or copy this workflow template in
+".github/workflows/" in your project
 2. Tailor it to your project
     1. Give custom values to the environment variables
     2. Modify the job that tests the Docker image
-    3. Set the location of the yamllint config file in the "lint-YAML" job or remove this job if it is not necessary
+    3. Set the location of the yamllint config file in the "lint-YAML"
+    job or remove this job if it is not necessary
 3. Commit and push to GitHub
 4. Watch live logs
 
-## CD Workflow template
+## Docker CD Workflow template
 
 Name: Docker image Continuous Delivery to Docker Hub Workflow
 
 This workflow builds a docker image each time
-a tag with the pattern 'v[0-9]+\.[0-9]+\.[0-9]+'
+a tag with the pattern v\[0-9\]+.\[0-9\]+.\[0-9\]+
 is pushed to GitHub.
 It then pushes the image to DockerHub and create
 a new Release on GitHub where it writes an
@@ -39,15 +81,17 @@ The image is tagged both with the tag value and 'latest'.
 
 1. Go to: GitHub project's page > Settings tab > Secrets > Add a new secret
 2. Add 2 secrets named "DOCKERHUB_USERNAME" and "DOCKERHUB_PASSWORD"
-3. On GitHub click on the "Actions" tab of the home page of your project and click "Set up this workflow" or
-copy this workflow template in ".github/workflows/" in your project
+3. On GitHub click on the "Actions" tab of the home page of your project
+and click "Set up this workflow" or copy this workflow template in
+".github/workflows/" in your project
 4. Tailor it to your project
     1. Give custom values to the environment variables
-    2. Change the releases titles by changing the value of "release_name" of the job "Create GitHub Release"
+    2. Change the releases titles by changing the value of "release_name"
+    of the job "Create GitHub Release"
 5. Commit and push to GitHub
 6. Watch live logs
 
-Recommended ".yamllint.yml" (at the root of the project)
+Recommended YAML lint configuration
 ```yml
 ---
 extends: default
@@ -58,3 +102,5 @@ rules:
     level: warning
   truthy: disable
 ```
+To use it, create a file named ".yamllint.yml" at the root of the project
+and paste the above content in it.
