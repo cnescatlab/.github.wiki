@@ -8,11 +8,11 @@ _Blue blocks are automated tasks._
 
 At the top of this diagram, we see all the steps from the creation of an
 issue to the merge of a pull request.
-When someone finds a bug or thinks of a new feature, he opens an issue.
+When someone finds a bug or thinks of a new feature, (s)he opens an issue.
 The contributors of the projects then discuss on the newly created issue.
 If the bug is really a bug or if the feature is interesting, a branch
 to fix the bug or implement the feature is created.
-A pull request of this branch is created.
+A pull request of this branch is also created.
 Commits are pushed to GitHub and contributors get to see the modifications.
 As soon as the code is pushed to GitHub, the CI workflow is triggered.
 It automatically builds, lints and tests the image.
@@ -29,18 +29,21 @@ hadolint and yamllint to improve their quality.
 
 At the bottom, of the diagram, we see the steps to release a new version
 of the image.
-The team decide to release a new version because enough new features or
-bug fixes were added.
-A release date and a version number are chosen according to semantic
-versioning.
-Gitflow is followed and a release branch is created.
-Bugs may be found and fixed before the release.
-The day of the release, the release branch is merged into master
-and master is tagged with the version number.
+It starts by the creation of a milestone followed by the selection of the
+issues to treat and their labellisation.
+Putting the right label on the issues is important for changelog generation.
+A closed issue labeled "bug" will appear under the "Fixed bugs" section.
+A closed issue labeled "enhancement" will appear under the "Implemented
+enhancements" section.
+Contributors implement the issues (see the first diagram).
+Once all issues of the milestone are closed, the milestone itself
+is closed.
+New features and bug fixes are merged into the master branch and the
+branch is tagged with the version number of the milestone.
 It triggers the CD workflow which build and push the docker image
 to Docker Hub.
 A changelog is generated with [this tool](https://github.com/github-changelog-generator/github-changelog-generator)
-and used as the body of the GitHub Release that is then created.
+and used as the body of the GitHub Release that is then created for the release.
 
 ## Docker CI workflow template
 
