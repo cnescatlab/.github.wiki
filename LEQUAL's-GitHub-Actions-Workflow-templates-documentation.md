@@ -33,7 +33,7 @@ The team decide to release a new version because enough new features or
 bug fixes were added.
 A release date and a version number are chosen according to semantic
 versioning.
-Gitflow is followed and and a release branch is created.
+Gitflow is followed and a release branch is created.
 Bugs may be found and fixed before the release.
 The day of the release, the release branch is merged into master
 and master is tagged with the version number.
