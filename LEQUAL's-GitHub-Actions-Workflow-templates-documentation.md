@@ -46,3 +46,15 @@ copy this workflow template in ".github/workflows/" in your project
     2. Change the releases titles by changing the value of "release_name" of the job "Create GitHub Release"
 5. Commit and push to GitHub
 6. Watch live logs
+
+Recommended ".yamllint.yml" (at the root of the project)
+```yml
+---
+extends: default
+
+rules:
+  line-length:
+    max: 80
+    level: warning
+  truthy: disable
+```
