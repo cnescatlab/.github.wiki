@@ -1,6 +1,13 @@
 # Docker Continuous Integration and Continuous Delivery Workflow templates
 
-These templates were made to be used in projects managed with Gitflow.
+These templates were made to be used in projects managed with Gitflow
+with the little difference that the release branches are not used
+since the releases are automated.
+
+It is also advised to select the "develop" branch as the default branch
+so that issues merged into "develop" are closed automatically.
+It may also be interesting to protect the master branch so that
+only GitHub Actions can commit on it and tag it.
 
 ![](img/diagram.svg)
 
@@ -31,19 +38,20 @@ At the bottom, of the diagram, we see the steps to release a new version
 of the image.
 It starts by the creation of a milestone followed by the selection of the
 issues to treat and their labellisation.
+The milestone title must match the regex '^v\[0-9\]+.\[0-9\]+.\[0-9\]+$'.
 Putting the right label on the issues is important for changelog generation.
 A closed issue labeled "bug" will appear under the "Fixed bugs" section.
 A closed issue labeled "enhancement" will appear under the "Implemented
 enhancements" section.
 Contributors implement the issues (see the first diagram).
-Once all issues of the milestone are closed, the milestone itself
-is closed.
-New features and bug fixes are merged into the master branch and the
-branch is tagged with the version number of the milestone.
-It triggers the CD workflow which build and push the docker image
-to Docker Hub.
+Once the last issue of the milestone is closed, the CD workflow is triggered.
+This workflow starts by merging the "develop" branch that contains all
+the newly implemented features and bug fixes, into master.
+It then tags master with the name of the milestone (the new version).
+The docker image is built and pushed to Docker Hub.
 A changelog is generated with [this tool](https://github.com/github-changelog-generator/github-changelog-generator)
 and used as the body of the GitHub Release that is then created for the release.
+Finally, the milestone is closed and the CD workflow ends.
 
 ## Docker CI workflow template
 
@@ -72,13 +80,17 @@ and click "Set up this workflow" or copy this workflow template in
 
 Name: Docker image Continuous Delivery to Docker Hub Workflow
 
-This workflow builds a docker image each time
-a tag with the pattern v\[0-9\]+.\[0-9\]+.\[0-9\]+
-is pushed to GitHub.
-It then pushes the image to DockerHub and create
-a new Release on GitHub where it writes an
+This workflow is triggered each time all issues
+linked to a milestone which title matches
+the pattern 'v\[0-9\]+.\[0-9\]+.\[0-9\]+' are closed.
+It then merges the develop branch into the master branch
+and tags the master branch with the title of the milestone.
+After, it builds a docker image and pushes the image
+to DockerHub.
+The image is tagged both with 'latest' and the milestone title.
+Finally, it creates a new Release on GitHub where it writes an
 automatically generated changelog.
-The image is tagged both with the tag value and 'latest'.
+It also close the milestone (which is 100% completed).
 
 ### How to use and tailor the template to your project
 
