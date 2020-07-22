@@ -38,7 +38,7 @@ At the bottom, of the diagram, we see the steps to release a new version
 of the image.
 It starts by the creation of a milestone followed by the selection of the
 issues to treat and their labellisation.
-The milestone title must match the regex '^v\[0-9\]+.\[0-9\]+.\[0-9\]+$'.
+The milestone title must match the regex '^\[0-9\]+.\[0-9\]+.\[0-9\]+$'.
 Putting the right label on the issues is important for changelog generation.
 A closed issue labeled "bug" will appear under the "Fixed bugs" section.
 A closed issue labeled "enhancement" will appear under the "Implemented
@@ -50,7 +50,7 @@ the newly implemented features and bug fixes, into master.
 It then tags master with the name of the milestone (the new version).
 The docker image is built and pushed to Docker Hub.
 A changelog is generated with [this tool](https://github.com/github-changelog-generator/github-changelog-generator)
-and used as the body of the GitHub Release that is then created for the release.
+and used as the body of the GitHub Releases that is then created for the release.
 Finally, the milestone is closed and the CD workflow ends.
 
 ## Docker CI workflow template
@@ -82,7 +82,7 @@ Name: Docker image Continuous Delivery to Docker Hub Workflow
 
 This workflow is triggered each time all issues
 linked to a milestone which title matches
-the pattern 'v\[0-9\]+.\[0-9\]+.\[0-9\]+' are closed.
+the pattern '\[0-9\]+.\[0-9\]+.\[0-9\]+' are closed.
 It then merges the develop branch into the master branch
 and tags the master branch with the title of the milestone.
 After, it builds a docker image and pushes the image
