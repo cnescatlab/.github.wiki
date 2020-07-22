@@ -76,6 +76,20 @@ and click "Set up this workflow" or copy this workflow template in
 3. Commit and push to GitHub
 4. Watch live logs
 
+Recommended YAML lint configuration
+```yml
+---
+extends: default
+
+rules:
+  line-length:
+    max: 80
+    level: warning
+  truthy: disable
+```
+To use it, create a file named ".yamllint.yml" at the root of the project
+and paste the above content in it.
+
 ## Docker CD Workflow template
 
 Name: Docker image Continuous Delivery to Docker Hub Workflow
@@ -105,17 +119,3 @@ and click "Set up this workflow" or copy this workflow template in
     of the job "Create GitHub Release"
 5. Commit and push to GitHub
 6. Watch live logs
-
-Recommended YAML lint configuration
-```yml
----
-extends: default
-
-rules:
-  line-length:
-    max: 80
-    level: warning
-  truthy: disable
-```
-To use it, create a file named ".yamllint.yml" at the root of the project
-and paste the above content in it.
