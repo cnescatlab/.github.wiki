@@ -1,4 +1,4 @@
-# LEQUAL's Workflows for Docker projects
+# CATLab's Workflows for Docker projects
 
 These templates were made to be used in projects managed with Gitflow
 with the little difference that the release branches are not used
