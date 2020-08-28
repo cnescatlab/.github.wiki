@@ -34,6 +34,8 @@ of the CI and Codacy analysis (directly on the PR page).
 After some iterations of the commit/review loop, contributors agree
 on the completeness of the PR and, if the CI workflow pass and the
 code is beautiful, they can merge the pull request.
+To help the contributors, the results of the tests are published
+in the pull request discussion.
 
 Using the CI workflow enables the docker image to be tested each time
 some code is published on GitHub to detect problems as early as possible.
