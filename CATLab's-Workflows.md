@@ -154,7 +154,7 @@ _Blue blocks are automated tasks._
 For each push or pull request on any branch, the GitHub Action CI process builds the jar for Java 8
 and 11, then tests that rely on the jar are executed. In parallel, a SonarCloud 
 analysis is executed.  
-Once the Github Action CI process is completed, if it is usccessful and on the master
+Once the Github Action CI process is completed, if it is successful and on the master
 branch only, another GitHub Action is triggered in order to close the open milestone if it
 has only closed issues (issues count > 0 and issues not closed = 0).  
 Once the milestone is closed, this event triggers another GitHub Action that creates a new tag
