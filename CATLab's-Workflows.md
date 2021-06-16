@@ -151,11 +151,13 @@ Here is the workflow implemented :
 
 _Blue blocks are automated tasks._
 
-For each push or pull request on any branch, the jar is built for Java 8
-and 11 and tests that rely on the jar are executed. In parallel, a SonarCloud 
-analysis is executed. When the CI github action is completed on the master
-branch and is successful, another action closes the open milestone if it
-has only closed issues. This triggers another action that pushes a new tag
-created from the version indicated in pom.xml and makes a draft release
-including the jar and whose description contains the list of issues and pull
+For each push or pull request on any branch, the GitHub Action CI process builds the jar for Java 8
+and 11, then tests that rely on the jar are executed. In parallel, a SonarCloud 
+analysis is executed.  
+Once the Github Action CI process is completed, if it is usccessful and on the master
+branch only, another GitHub Action is triggered in order to close the open milestone if it
+has only closed issues (issues count > 0 and issues not closed = 0).  
+Once the milestone is closed, this event triggers another GitHub Action that creates a new tag
+from the version indicated in pom.xml and makes a draft release,
+including the generated jar file, whose description contains the list of issues and pull
 requests of the closed milestone sorted by their label.
