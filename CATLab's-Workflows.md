@@ -140,3 +140,22 @@ and click "Set up this workflow" or copy this workflow template in
     of the job "Create GitHub Release"
 4. Commit and push to GitHub
 5. Watch live logs
+
+# CATLab's Workflow for Java projects
+
+These templates were made to be used in Maven Java projects managed with Gitflow.
+
+Here is the workflow implemented :
+
+![Java workflow](img/workflow-java.svg)
+
+_Blue blocks are automated tasks._
+
+For each push or pull request on any branch, the jar is built for Java 8
+and 11 and tests that rely on the jar are executed. In parallel, a SonarCloud 
+analysis is executed. When the CI github action is completed on the master
+branch and is successful, another action closes the open milestone if it
+has only closed issues. This triggers another action that pushes a new tag
+created from the version indicated in pom.xml and makes a draft release
+including the jar and whose description contains the list of issues and pull
+requests of the closed milestone sorted by their label.
