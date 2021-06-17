@@ -158,6 +158,6 @@ Once the Github Action CI process is completed, if it is successful and on the m
 branch only, another GitHub Action is triggered in order to close the open milestone if it
 has only closed issues (issues count > 0 and issues not closed = 0).  
 Once the milestone is closed, this event triggers another GitHub Action that creates a new tag
-from the version indicated in pom.xml (which should have been manually modified during the development) and makes a draft release,
+from the version indicated in pom.xml (which should have been manually modified during the development and must match the milestone version) and makes a draft release,
 including the generated jar file, whose description contains the list of issues and pull
 requests of the closed milestone sorted by their label.
